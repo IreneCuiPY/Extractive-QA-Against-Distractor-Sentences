@@ -38,3 +38,13 @@ Scores on the 1,000-question adversarial cohort:
 
 On the same 1,000 questions, the simple baseline's clean scores are
 0.50 EM / 18.60 F1.
+
+## Milestone 3 extension
+
+`baseline-*`, `augment-*` and `augment-hn1-*` are the DistilBERT baseline
+(checkpoint-8500), the augmentation model, and the augmentation +
+hard-negative model, each on `test-clean`, `test-addsent`, `test-addonesent`,
+`test-generated` and `dev-distractor`. `baseline-test-clean.json` is the
+strong baseline's clean test prediction file from Milestone 2. Scores are in
+`scores/`; `bash code/extension/run_experiment.sh eval <name> <model>`
+reproduces them, and `code/extension.md` summarizes them.

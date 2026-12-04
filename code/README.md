@@ -11,6 +11,7 @@ Run every command from the repository root, not from this folder.
 | `qa/train.py` | Fine-tunes DistilBERT (`strong-baseline.md`) |
 | `qa/predict.py` | Predicts answers for any prepared JSONL file |
 | `qa/check_tokenization.py` | Checks that every training answer aligns to tokens |
+| `extension/` | Extension 1: distractor augmentation + hard-negative loss (`extension.md`) |
 | `data_prep/fetch_sources.py` | Downloads the raw sources into `data/raw/` |
 | `data_prep/prepare_data.py` | Builds the splits in `data/` from `data/raw/` |
 | `data_prep/package_data.py` | Rebuilds `milestones/m1/data.tar.gz` |
@@ -59,7 +60,17 @@ python code/qa/predict.py --model runs/distilbert-baseline/best-model \
 `strong-baseline.md` gives the full configuration, how to resume training,
 and the development and adversarial prediction commands.
 
-## 4. Scoring
+## 4. Extension 1 (distractor augmentation + hard-negative loss)
+
+```sh
+bash code/extension/run_experiment.sh data
+bash code/extension/run_experiment.sh train augment-hn1 1.0
+bash code/extension/run_experiment.sh eval augment-hn1 runs/augment-hn1/best-model
+```
+
+`extension.md` describes the method and every command.
+
+## 5. Scoring
 
 `output/README.md` lists the scoring command and expected score for every
 prediction file. The metrics are defined in `scoring.md`.

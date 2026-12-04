@@ -1,0 +1,16 @@
+{
+  "condition": "addonesent",
+  "cohort_questions": 1000,
+  "clean_exact_match": 75.9,
+  "clean_f1": 84.17083485507769,
+  "adversarial_exact_match": 49.1,
+  "adversarial_f1": 56.58118362967705,
+  "attacked_only": {
+    "questions": 787,
+    "clean_exact_match": 76.87420584498093,
+    "clean_f1": 84.44211392533957,
+    "adversarial_exact_match": 42.82083862770013,
+    "adversarial_f1": 49.38537793372499,
+    "distractor_pick_rate": 44.5997458703939
+  }
+}

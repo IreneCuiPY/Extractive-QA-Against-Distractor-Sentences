@@ -12,6 +12,7 @@ robustness without hurting clean accuracy.
 ```text
 code/          evaluation, baselines, and data preparation (code/README.md)
   qa/          DistilBERT feature preparation, training, and prediction
+  extension/   Milestone 3 extension: distractor augmentation + hard-negative loss
   data_prep/   download, split, and package the data
 data/          prepared train/dev/test splits and raw downloads (data/README.md)
 output/        system predictions and how to score them (output/README.md)
@@ -45,6 +46,12 @@ python3 code/score.py --gold data/test/clean.jsonl \
 | Simple baseline | `code/simple-baseline.py`, `code/simple-baseline.md` |
 | Strong baseline | `code/qa/`, `code/strong-baseline.md` |
 
+## Milestone 3 extension
+
+`code/extension.md` describes the extension (generated distractors for
+training, plus a loss that penalizes probability on the distractor sentence)
+and how to run it.
+
 ## Results so far
 
 EM / F1 (%). AddSent and AddOneSent use the 1,000-question adversarial
@@ -53,7 +60,8 @@ cohort, so their clean column is the clean score on those same 1,000 questions.
 | Method | Dev (9,250) | Clean test (10,570) | Cohort clean (1,000) | AddSent | AddOneSent |
 | --- | --- | --- | --- | --- | --- |
 | Lexical overlap | 0.13 / 15.28 | 0.22 / 18.70 | 0.50 / 18.60 | 0.40 / 13.71 | 0.40 / 15.51 |
-| DistilBERT | 67.05 / 79.63 | 76.26 / 84.70 | not run | not run | not run |
+| DistilBERT | 67.05 / 79.63 | 76.26 / 84.70 | 75.90 / 84.17 | 38.80 / 45.08 | 49.10 / 56.58 |
+| + distractor augmentation | not run | 75.09 / 83.72 | 73.50 / 82.07 | 60.50 / 67.87 | 65.60 / 74.00 |
+| + augmentation + hard-negative loss | not run | 76.45 / 84.66 | 75.80 / 83.65 | 65.00 / 72.57 | 70.70 / 78.49 |
 
-DistilBERT adversarial results need the trained checkpoint, which is not
-stored in this repository.
+The two extension rows are Milestone 3 (`code/extension.md`).

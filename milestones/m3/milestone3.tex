@@ -1,0 +1,85 @@
+\documentclass[10pt]{article}
+\usepackage[letterpaper,margin=0.8in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage[hidelinks]{hyperref}
+\usepackage{titlesec}
+\titlespacing*{\section}{0pt}{6pt}{3pt}
+\titleformat*{\section}{\normalsize\bfseries}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+\pagestyle{empty}
+
+\begin{document}
+\begin{center}
+{\large\bfseries Milestone 3: Distractor Augmentation with a Hard-Negative Loss}\\[2pt]
+CIS 5300: Robustness of Extractive QA Against Distractor Sentences \quad (Irene Cui, Crystal Jin, Rita Wang)
+\end{center}
+\vspace{-6pt}
+
+\section{Extension}
+Our DistilBERT baseline~[4], fine-tuned on SQuAD 1.1~[2], loses 39 F1 points when Jia and Liang's AddSent sentence is added to the passage~[1]:
+in 60\% of attacked questions it answers from the distractor. Following Wang and Bansal~[3], we retrain on passages
+that contain generated distractors, and we add a loss that tells the model directly not to answer from them.
+AddSent and AddOneSent exist only for SQuAD dev, which is our test set, so we generate training distractors
+ourselves (\texttt{code/extension/make\_distractors.py}). For each question we (1)~mutate it by swapping named entities for entities
+from other articles, shifting numbers, and flipping antonyms (first/last, before/after, \ldots), skipping questions with
+nothing to change; (2)~sample a fake answer of the same coarse type as the gold answer (year, date, number, percent, name, other)
+from another training article; (3)~turn the mutated question and fake answer into a statement with rule-based templates; and
+(4)~insert it at a random sentence boundary, as in AddSentDiverse~[3]. \emph{When was the Chrysler building built in NYC?}
+yields \emph{The Velocity building was built in Macbeth in 2015.} Templates use only regular expressions, so some sentences are
+ungrammatical. We try to add a distractor copy for a random half of the training questions; 27,584 succeed, giving 105,933 training examples.
+
+The hard-negative loss penalizes probability mass on the inserted sentence. With $D$ the distractor's token positions in a window,
+\[
+\mathcal{L} = \mathcal{L}_{\text{QA}} + \lambda \cdot \tfrac{1}{2}\big[-\log\big(1 - P_{\text{start}}(D)\big) - \log\big(1 - P_{\text{end}}(D)\big)\big],
+\]
+where $P_{\text{start}}(D)$ is the summed softmax start probability over $D$, averaged over windows that contain a distractor.
+Clean windows are trained exactly as before, and $\lambda=0$ is plain augmentation, our ablation. All other settings match the
+strong baseline (lr $3\times10^{-5}$, effective batch 16, 2 epochs, seed 42, checkpoint chosen by clean dev loss, full precision).
+
+\section{Results}
+We evaluate on clean test, on AddSent and AddOneSent (1,000-question cohort, worst attacked variant per question~[1]), and on
+our generated distractors for the test passages (7,454 questions). \emph{Pick} is the share of attacked questions answered from inside the distractor.
+
+\begin{center}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+ & Clean test & AddSent & AddOneSent & Generated & \multicolumn{3}{c}{Pick (\%)} \\
+\cmidrule(l){6-8}
+Model & EM / F1 & EM / F1 & EM / F1 & EM / F1 & AddSent & AddOne & Gen. \\
+\midrule
+DistilBERT baseline & 76.26 / 84.70 & 38.80 / 45.08 & 49.10 / 56.58 & 47.17 / 51.76 & 59.9 & 44.6 & 42.1 \\
++ augmentation ($\lambda=0$) & 75.09 / 83.72 & 60.50 / 67.87 & 65.60 / 74.00 & 76.95 / 84.25 & 21.6 & 14.2 & 0.7 \\
++ hard negative ($\lambda=1$) & \textbf{76.45 / 84.66} & \textbf{65.00 / 72.57} & \textbf{70.70 / 78.49} & \textbf{78.41 / 85.68} & \textbf{15.5} & \textbf{9.3} & \textbf{0.2} \\
+\bottomrule
+\end{tabular}
+\end{center}
+\vspace{-4pt}
+
+Augmentation alone recovers most of the attack: AddSent F1 rises from 45.1 to 67.9 and the pick rate falls from 60\% to 22\%,
+although clean F1 drops by 1.0. Adding the hard-negative loss gives a further +4.7 F1 on AddSent and +4.5 on AddOneSent and
+restores clean accuracy to the baseline level (84.66 vs.\ 84.70). In a paired bootstrap over test questions, the hard-negative model
+beats augmentation on clean test (+0.94 F1, 95\% CI [0.48, 1.41]), AddSent [2.60, 6.84], and AddOneSent [2.51, 6.26]; against the baseline
+its clean difference is $-0.04$ [$-0.47$, 0.46]. On generated distractors, the baseline falls from 85.8 F1 on the same questions without the
+distractor to 51.8, while both retrained models lose at most 1.2 points whether the sentence is inserted at the start, middle, or end.
+
+\textbf{Caveats.} Each model is one training run, so the intervals reflect test sampling, not training variance. The augmentation run's
+best checkpoint came after about one epoch (step 6,500) and the hard-negative run's after 1.7 epochs (step 11,500), which may account for part of the
+clean-accuracy gap. The hard-negative term fell from about 0.06 to about 0.002 during training: our rule-based distractors are easy to learn to ignore,
+yet the loss still transfers to the human-written AddSent sentences, where 15.5\% of attacked questions are still answered from the
+distractor. For the final report we plan to vary $\lambda$, add seeds, and make harder (more fluent, type-consistent) training distractors.
+
+\vspace{2pt}
+{\footnotesize
+\textbf{References.}
+[1] R.~Jia and P.~Liang. Adversarial examples for evaluating reading comprehension systems. EMNLP 2017.
+[2] P.~Rajpurkar et al. SQuAD: 100,000+ questions for machine comprehension of text. EMNLP 2016.
+[3] Y.~Wang and M.~Bansal. Robust machine comprehension models via adversarial training. NAACL 2018.
+[4] V.~Sanh et al. DistilBERT, a distilled version of BERT. arXiv:1910.01108, 2019.
+Code: \texttt{code/extension/}, usage in \texttt{code/extension.md}.\par}
+\end{document}

@@ -21,3 +21,6 @@ data/train/
 .env
 .env.*
 !.env.example
+# Colab upload bundle (rebuild from the repo)
+colab/repo_bundle.zip
+colab/m3_outputs.zip

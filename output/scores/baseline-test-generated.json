@@ -1,0 +1,26 @@
+{
+  "all": {
+    "questions": 7454,
+    "exact_match": 47.16930507110276,
+    "f1": 51.75650758365389,
+    "distractor_pick_rate": 42.09820230748591
+  },
+  "middle": {
+    "questions": 4501,
+    "exact_match": 48.72250610975339,
+    "f1": 53.36758181742358,
+    "distractor_pick_rate": 40.21328593645856
+  },
+  "start": {
+    "questions": 1526,
+    "exact_match": 44.233289646133684,
+    "f1": 49.02108243196052,
+    "distractor_pick_rate": 45.937090432503275
+  },
+  "end": {
+    "questions": 1427,
+    "exact_match": 45.409950946040645,
+    "f1": 49.60010509962225,
+    "distractor_pick_rate": 43.93833216538192
+  }
+}
