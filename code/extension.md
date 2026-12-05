@@ -79,6 +79,7 @@ insertion position.
 | `extension/prepare_features.py` | Baseline windowing plus a `distractor_mask` column |
 | `extension/train_hardneg.py` | Baseline training settings plus the hard-negative loss |
 | `extension/score_distractor.py` | EM / F1 / distractor pick rate by insertion position |
+| `extension/bootstrap.py` | Paired bootstrap intervals for the results below |
 | `extension/run_experiment.sh` | Runs the whole pipeline (data, train, eval) |
 
 Prediction reuses `qa/predict.py` and AddSent / AddOneSent scoring reuses
@@ -155,7 +156,7 @@ questions whose prediction lies inside the inserted sentence.
 | Augmentation + hard negative (lambda = 1) | **76.45 / 84.66** | **65.00 / 72.57** | **70.70 / 78.49** | **78.41 / 85.68** | **15.5 / 9.3 / 0.2** |
 
 Paired bootstrap over test questions (1,000 resamples, F1 difference with 95%
-interval):
+interval; reproduce with `python3 code/extension/bootstrap.py`):
 
 | Comparison | Clean test | AddSent | AddOneSent |
 | --- | --- | --- | --- |
@@ -178,7 +179,8 @@ Notes on the runs:
   best checkpoint was step 6,500 (about 1 epoch, loss 1.0386); the hard-negative
   run's was step 11,500 (loss 1.0321). Both runs trained for 13,388 steps.
 - `hard_negative_loss` (logged for both runs, added to the loss only when
-  lambda > 0) fell from about 0.06 to about 0.002 in both runs: the generated
+  lambda > 0) fell from about 0.06 to below 0.001 in both runs (last logged
+  values 0.0004 and 0.0002): the generated
   distractors are easy to learn to ignore, yet the extra term still helps on
   the human-written AddSent / AddOneSent sentences.
 - The augmentation run hit the Colab GPU limit at step 12,000 and was resumed

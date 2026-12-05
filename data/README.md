@@ -10,6 +10,8 @@ sources, file format, split construction, and adversarial pairing in full.
 | `test/clean.jsonl` | 10,570 | Official SQuAD 1.1 development set |
 | `test/addsent.jsonl` | 2,560 rows (787 questions) | Up to five attacked candidates per question |
 | `test/addonesent.jsonl` | 787 | One attacked candidate per question |
+| `dev/distractor.jsonl` | 6,699 | Generated distractors for dev questions (Milestone 3, `code/extension.md`) |
+| `test/generated.jsonl` | 7,454 | Generated distractors for clean test questions (Milestone 3) |
 | `split_manifest.json` | | Article lists and adversarial cohort IDs |
 | `validation.json` | | Row counts, hashes, and overlap checks |
 | `source_manifest.json` | | Source URLs and SHA-256 hashes |

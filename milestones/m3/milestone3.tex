@@ -70,7 +70,7 @@ distractor to 51.8, while both retrained models lose at most 1.2 points whether 
 
 \textbf{Caveats.} Each model is one training run, so the intervals reflect test sampling, not training variance. The augmentation run's
 best checkpoint came after about one epoch (step 6,500) and the hard-negative run's after 1.7 epochs (step 11,500), which may account for part of the
-clean-accuracy gap. The hard-negative term fell from about 0.06 to about 0.002 during training: our rule-based distractors are easy to learn to ignore,
+clean-accuracy gap. The hard-negative term fell from about 0.06 to below 0.001 during training: our rule-based distractors are easy to learn to ignore,
 yet the loss still transfers to the human-written AddSent sentences, where 15.5\% of attacked questions are still answered from the
 distractor. For the final report we plan to vary $\lambda$, add seeds, and make harder (more fluent, type-consistent) training distractors.
 
