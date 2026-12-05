@@ -14,6 +14,7 @@ code/          evaluation, baselines, and data preparation (code/README.md)
   qa/          DistilBERT feature preparation, training, and prediction
   extension/   Milestone 3 extension: distractor augmentation + hard-negative loss
   data_prep/   download, split, and package the data
+colab/         Colab notebook that ran the Milestone 3 training and evaluation
 data/          prepared train/dev/test splits and raw downloads (data/README.md)
 output/        system predictions and how to score them (output/README.md)
 milestones/    submitted reports and deliverables, one folder per milestone
@@ -46,11 +47,19 @@ python3 code/score.py --gold data/test/clean.jsonl \
 | Simple baseline | `code/simple-baseline.py`, `code/simple-baseline.md` |
 | Strong baseline | `code/qa/`, `code/strong-baseline.md` |
 
-## Milestone 3 extension
+## Milestone 3 deliverables
 
-`code/extension.md` describes the extension (generated distractors for
-training, plus a loss that penalizes probability on the distractor sentence)
-and how to run it.
+The extension trains on generated distractor sentences and adds a loss that
+penalizes probability on the distractor.
+
+| Deliverable | Location |
+| --- | --- |
+| Report | `milestones/m3/milestone3.pdf` (source: `milestone3.tex`) |
+| Extension code | `code/extension/` |
+| How to run it | `code/extension.md` |
+| Draft slides | `milestones/m3/m3_draft_slides.pptx` |
+| Notebook that produced the results | `colab/m3_extension.ipynb` |
+| Predictions and scores | `output/predictions/`, `output/scores/` (`output/README.md`) |
 
 ## Results so far
 

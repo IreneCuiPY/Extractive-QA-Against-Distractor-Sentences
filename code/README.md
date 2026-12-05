@@ -64,11 +64,18 @@ and the development and adversarial prediction commands.
 
 ```sh
 bash code/extension/run_experiment.sh data
-bash code/extension/run_experiment.sh train augment-hn1 1.0
+bash code/extension/run_experiment.sh train augment     0.0   # augmentation only
+bash code/extension/run_experiment.sh train augment-hn1 1.0   # + hard-negative loss
+
+bash code/extension/run_experiment.sh eval baseline    runs/distilbert-baseline-colab/checkpoint-8500
+bash code/extension/run_experiment.sh eval augment     runs/augment/best-model
 bash code/extension/run_experiment.sh eval augment-hn1 runs/augment-hn1/best-model
+
+python3 code/extension/bootstrap.py   # paired bootstrap intervals
 ```
 
-`extension.md` describes the method and every command.
+Training needs a GPU. `extension.md` describes the method, every command,
+and how to run it on Colab.
 
 ## 5. Scoring
 
