@@ -48,3 +48,29 @@ hard-negative model, each on `test-clean`, `test-addsent`, `test-addonesent`,
 strong baseline's clean test prediction file from Milestone 2. Scores are in
 `scores/`; `bash code/extension/run_experiment.sh eval <name> <model>`
 reproduces them, and `code/extension.md` summarizes them.
+
+## Milestone 4 ablation and error analysis
+
+Run these commands from the repository root using the saved predictions:
+
+```bash
+# Paired F1 differences and 95% bootstrap intervals
+python3 code/extension/bootstrap.py --pair augment-hn1 augment
+
+# Probability penalty ablation on the same augmented training data
+python3 code/extension/analyze_ablation.py
+
+# Compare the final model against the strong DistilBERT baseline
+python3 code/extension/analyze_ablation.py --control baseline --treatment augment-hn1
+```
+
+The bootstrap uses question-level scores. The error analysis counts each
+attacked passage separately, so multiple AddSent variants of the same
+question can each contribute. Error percentages use the number of
+exact-match errors made by the treatment model as the denominator.
+
+On AddOneSent, the final model made 240 exact-match errors across 787
+attacked passages. Of these, 98 (40.8%) had partial gold-token overlap,
+73 (30.4%) had prediction text found only in the inserted sentence, and
+69 (28.8%) had no gold-token overlap and were outside the distractor-only
+category.
