@@ -11,7 +11,7 @@ Run every command from the repository root, not from this folder.
 | `qa/train.py` | Fine-tunes DistilBERT (`strong-baseline.md`) |
 | `qa/predict.py` | Predicts answers for any prepared JSONL file |
 | `qa/check_tokenization.py` | Checks that every training answer aligns to tokens |
-| `extension/` | Extension 1: distractor augmentation + hard-negative loss (`extension.md`) |
+| `extension/` | Distractor-based data augmentation, probability penalty training, and ablation analysis (`extension.md`) |
 | `data_prep/fetch_sources.py` | Downloads the raw sources into `data/raw/` |
 | `data_prep/prepare_data.py` | Builds the splits in `data/` from `data/raw/` |
 | `data_prep/package_data.py` | Rebuilds `milestones/m1/data.tar.gz` |
@@ -60,22 +60,39 @@ python code/qa/predict.py --model runs/distilbert-baseline/best-model \
 `strong-baseline.md` gives the full configuration, how to resume training,
 and the development and adversarial prediction commands.
 
-## 4. Extension 1 (distractor augmentation + hard-negative loss)
+## 4. Extensions
+
+Extension 1 trains DistilBERT on distractor-augmented data with the standard
+QA loss. Extension 2 uses the same augmented data and adds a probability
+penalty on tokens in the distractor sentence.
+
+To reproduce the reported evaluation from the saved predictions, follow
+[the scoring and analysis commands](../output/README.md). These commands
+run without model checkpoints or a GPU.
+
+To train and evaluate both extensions on a GPU:
 
 ```sh
 bash code/extension/run_experiment.sh data
-bash code/extension/run_experiment.sh train augment     0.0   # augmentation only
-bash code/extension/run_experiment.sh train augment-hn1 1.0   # + hard-negative loss
+bash code/extension/run_experiment.sh train augment 0.0
+bash code/extension/run_experiment.sh train augment-hn1 1.0
 
-bash code/extension/run_experiment.sh eval baseline    runs/distilbert-baseline-colab/checkpoint-8500
-bash code/extension/run_experiment.sh eval augment     runs/augment/best-model
+bash code/extension/run_experiment.sh eval augment runs/augment/best-model
 bash code/extension/run_experiment.sh eval augment-hn1 runs/augment-hn1/best-model
-
-python3 code/extension/bootstrap.py   # paired bootstrap intervals
 ```
 
-Training needs a GPU. `extension.md` describes the method, every command,
-and how to run it on Colab.
+The reported strong baseline used the Colab checkpoint at
+`runs/distilbert-baseline-colab/checkpoint-8500`. To evaluate a newly trained
+baseline from Section 3, use its `best-model` directory and a distinct run
+name to preserve the saved baseline predictions:
+
+```sh
+bash code/extension/run_experiment.sh eval baseline-rerun runs/distilbert-baseline/best-model
+```
+
+See [extension.md](extension.md) for the loss definition and training
+configuration and [strong-baseline.md](strong-baseline.md) for the original
+baseline training and checkpoint selection.
 
 ## 5. Scoring
 
