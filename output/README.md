@@ -15,7 +15,7 @@ python3 code/score.py --gold data/test/clean.jsonl \
 | --- | --- | ---: | ---: |
 | `simple-dev.json` | `data/dev/clean.jsonl` | 0.13 | 15.28 |
 | `simple-test.json` | `data/test/clean.jsonl` | 0.22 | 18.70 |
-| `strong-dev.json` (not yet committed) | `data/dev/clean.jsonl` | 67.05 | 79.63 |
+| `strong-dev.json` (Milestone 2 run; file not included) | `data/dev/clean.jsonl` | 67.05 | 79.63 |
 | `baseline-test-clean.json` | `data/test/clean.jsonl` | 76.26 | 84.70 |
 
 ## Adversarial data
@@ -78,7 +78,8 @@ category.
 ## Scoring from the final submission archive
 
 The archive includes copies of the test gold JSONL files in `output/gold/`.
-The analysis scripts also use the prepared splits under `data/test/`.
+In the repository, use `data/test/clean.jsonl` instead. The analysis scripts
+also use the prepared splits under `data/test/`.
 
 ```sh
 python3 code/score.py --gold output/gold/clean.jsonl \

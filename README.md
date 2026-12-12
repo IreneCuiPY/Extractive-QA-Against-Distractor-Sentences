@@ -12,7 +12,8 @@ robustness without hurting clean accuracy.
 ```text
 code/          evaluation, baselines, and data preparation (code/README.md)
   qa/          DistilBERT feature preparation, training, and prediction
-  extension/   Milestone 3 extension: distractor augmentation + hard-negative loss
+  extension/   both extensions (distractor augmentation, distractor probability
+               penalty), bootstrap tests, and error analysis
   data_prep/   download, split, and package the data
 colab/         Colab notebook that ran the Milestone 3 training and evaluation
 data/          prepared train/dev/test splits and raw downloads (data/README.md)
@@ -61,7 +62,16 @@ penalizes probability on the distractor.
 | Notebook that produced the results | `colab/m3_extension.ipynb` |
 | Predictions and scores | `output/predictions/`, `output/scores/` (`output/README.md`) |
 
-## Results so far
+## Final deliverables
+
+| Deliverable | Location |
+| --- | --- |
+| Final report | `milestones/final/final_report.pdf` |
+| Extensions | `code/extension/`, described in `code/extension.md` |
+| Significance tests and error analysis | `code/extension/bootstrap.py`, `code/extension/analyze_ablation.py` (commands in `output/README.md`) |
+| Predictions and scores | `output/predictions/`, `output/scores/` |
+
+## Results
 
 EM / F1 (%). AddSent and AddOneSent use the 1,000-question adversarial
 cohort, so their clean column is the clean score on those same 1,000 questions.
@@ -71,6 +81,6 @@ cohort, so their clean column is the clean score on those same 1,000 questions.
 | Lexical overlap | 0.13 / 15.28 | 0.22 / 18.70 | 0.50 / 18.60 | 0.40 / 13.71 | 0.40 / 15.51 |
 | DistilBERT | 67.05 / 79.63 | 76.26 / 84.70 | 75.90 / 84.17 | 38.80 / 45.08 | 49.10 / 56.58 |
 | + distractor augmentation | not run | 75.09 / 83.72 | 73.50 / 82.07 | 60.50 / 67.87 | 65.60 / 74.00 |
-| + augmentation + hard-negative loss | not run | 76.45 / 84.66 | 75.80 / 83.65 | 65.00 / 72.57 | 70.70 / 78.49 |
+| + augmentation + probability penalty | not run | 76.45 / 84.66 | 75.80 / 83.65 | 65.00 / 72.57 | 70.70 / 78.49 |
 
-The two extension rows are Milestone 3 (`code/extension.md`).
+The extensions are described in `code/extension.md` and in the final report.
